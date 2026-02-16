@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azizam Helia Jannam 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+            transition: background 0.5s ease;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        /* Question Screen Styles */
+        .question-screen {
+            animation: fadeIn 1s ease;
+            transition: all 1s ease;
+            position: relative;
+        }
+
+        .question-screen.fade-out {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        /* Decorative hearts on first page */
+        .decorative-hearts {
+            position: absolute;
+            font-size: 3em;
+            opacity: 0.6;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .heart-top-left {
+            top: -80px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .heart-top-right {
+            top: -80px;
+            right: -100px;
+            animation-delay: 0.5s;
+        }
+
+        .heart-bottom-left {
+            bottom: -80px;
+            left: -80px;
+            animation-delay: 1s;
+        }
+
+        .heart-bottom-right {
+            bottom: -80px;
+            right: -80px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            50% { 
+                transform: scale(1.2);
+                opacity: 0.8;
+            }
+        }
+
+        /* Ribbon decoration */
+        .ribbon-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(180deg, oklab(43.09% 0.15432 0.08633 / 0.557) 0%, #890101 50%, #770000 100%);
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.3);
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ribbon-banner::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                transparent 10%, 
+                #950202 10%, 
+                #950202 15%, 
+                transparent 15%,
+                transparent 20%,
+                #950202 20%,
+                #950202 25%,
+                transparent 25%,
+                transparent 30%,
+                #950202 30%,
+                #950202 35%,
+                transparent 35%,
+                transparent 40%,
+                #950202 40%,
+                #950202 45%,
+                transparent 45%,
+                transparent 50%,
+                #950202 50%,
+                #950202 55%,
+                transparent 55%,
+                transparent 60%,
+                #950202 60%,
+                #950202 65%,
+                transparent 65%,
+                transparent 70%,
+                #950202 70%,
+                #950202 75%,
+                transparent 75%,
+                transparent 80%,
+                #950202 80%,
+                #950202 85%,
+                transparent 85%,
+                transparent 90%,
+                #950202 90%,
+                #950202 95%,
+                transparent 95%,
+                transparent 100%
+            );
+        }
+
+        .ribbon-shine {
+            position: absolute;
+            width: 200px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -200px; }
+            100% { left: 100%; }
+        }
+/* Floating hearts animation for first page */
+        .floating-hearts-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bg-heart {
+            position: absolute;
+            font-size: 5em;
+            opacity: 0.8;
+            animation: floatUpSlow 8s linear infinite;
+        }
+
+        @keyframes floatUpSlow {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(180deg);
+                opacity: 0;
+            }
+        }
+
+        h1 {
+            color: white;
+            font-size: 2.8em;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.4;
+        }
+
+        .heart {
+            font-size: 4em;
+            margin-bottom: 30px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .button-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button {
+            padding: 20px 40px;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+            color: white;
+            position: relative;
+            z-index: 100;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        #noBtn {
+            background: white;
+            color: #ff6b9d;
+        }
+
+        #noBtn:hover {
+            background: #f0f0f0;
+        }
+
+        /* Celebration Screen Styles */
+        .celebration-screen {
+            display: none;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 1.5s ease, transform 1.5s ease;
+            width: 100%;
+            max-width: 100vw;
+            overflow-y: auto;
+            max-height: 100vh;
+            padding: 20px;
+        }
+
+        .celebration-screen.active {
+            display: block;
+        }
+
+        .celebration-screen.fade-in {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .celebration-message {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: slideDown 0.8s ease;
+        }
+
+        /* Media Gallery Styles */
+        .media-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center;
+        }
+
+        /* Photo Section - Grid Layout */
+        .photo-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+            margin-bottom: 30px;
+        }
+
+        /* Video Section - Featured Layout */
+        .video-section {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 20px;
+            width: 100%;
+            max-width: 1400px;
+            margin-bottom: 30px;
+        }
+
+        .video-center {
+            grid-column: 2;
+        }
+
+        .video-sides {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Media Item Styles */
+        .media-item {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            animation: popIn 0.6s ease backwards;
+            position: relative;
+        }
+
+        .media-item img,
+        .media-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-section .media-item img {
+            height: 300px;
+        }
+
+        .video-center video {
+            height: 450px;
+        }
+
+        .video-sides .media-item video {
+            height: 210px;
+        }
+
+        /* Animation delays for staggered appearance */
+        .media-item:nth-child(1) { animation-delay: 0.1s; }
+        .media-item:nth-child(2) { animation-delay: 0.2s; }
+        .media-item:nth-child(3) { animation-delay: 0.3s; }
+        .media-item:nth-child(4) { animation-delay: 0.4s; }
+        .media-item:nth-child(5) { animation-delay: 0.5s; }
+        .media-item:nth-child(6) { animation-delay: 0.6s; }
+
+
+        .photo-caption {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px 16px;
+    background: linear-gradient(180deg, rgba(255, 107, 157, 0.85) 0%, transparent 100%);
+    color: white;
+    font-family: 'Georgia', cursive;
+    font-style: italic;
+    font-size: 1em;
+    text-align: center;
+    z-index: 5;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    letter-spacing: 0.5px;
+}
+
+        /* Romantic Popup */
+        .romantic-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 9999;
+            animation: fadeIn 1s ease;
+        }
+
+        .romantic-popup.active {
+            display: block;
+        }
+
+        .popup-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 60px 80px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            z-index: 10000;
+            text-align: center;
+            max-width: 600px;
+            animation: popInMessage 0.8s ease;
+        }
+
+        .popup-message h2 {
+            color: #ff6b9d;
+            font-size: 2em;
+            line-height: 1.6;
+            font-family: 'Georgia', serif;
+            white-space: pre-line;
+        }
+
+        /* Floating Hearts Background */
+        .floating-heart {
+            position: fixed;
+            font-size: 40px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(0) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes popInMessage {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff6b9d;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Party Glow Effect */
+        @keyframes colorGlow {
+            0% { background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%); }
+            20% { background: linear-gradient(135deg, #ffd93d 0%, #ff6b9d 100%); }
+            40% { background: linear-gradient(135deg, #a64dff 0%, #ff6b9d 100%); }
+            60% { background: linear-gradient(135deg, #4facfe 0%, #6bcf7f 100%); }
+            80% { background: linear-gradient(135deg, #ff6b9d 0%, #ffd93d 100%); }
+            100% { background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%); }
+        }
+
+        body.party-mode {
+            animation: colorGlow 4s ease infinite;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .video-section {
+                grid-template-columns: 1fr;
+            }
+
+            .video-center {
+                grid-column: 1;
+            }
+
+            .popup-message {
+                padding: 40px 30px;
+                max-width: 90%;
+            }
+
+            .popup-message h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Audio elements for sound effects -->
+    <audio id="nuhUhSound" preload="auto">
+        <source src="media/nuh-uh.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="hooraySound" preload="auto">
+        <source src="media/hooray.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="romanticTrack" preload="auto" loop>
+        <source src="media/romantic-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating hearts background for first page -->
+    <div class="floating-hearts-bg" id="floatingHeartsBg"></div>
+
+    <div class="container">
+        <!-- Question Screen -->
+        <div class="question-screen" id="questionScreen">
+            <!-- Photo frames in corners (add your cute photos here!) -->
+          
+            
+            <!-- Decorative hearts -->
+            <div class="decorative-hearts heart-top-left">💕</div>
+            <div class="decorative-hearts heart-top-right">💖</div>
+            <div class="decorative-hearts heart-bottom-left">💗</div>
+            <div class="decorative-hearts heart-bottom-right">💝</div>
+            
+            <div class="heart">💝</div>
+            <h1>Azizamm Helia Joon<br>Pa midi?<br>(valentine man mishi)</h1>
+            <div class="button-container">
+                <button id="yesBtn">Yes! 💕</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <!-- Yellow ribbon banner at bottom -->
+        <div class="ribbon-banner" id="ribbonBanner">
+            <div class="ribbon-shine"></div>
+        </div>
+
+        <!-- Celebration Screen -->
+        <div class="celebration-screen" id="celebrationScreen">
+            <div class="celebration-message">
+                horaaaaa!boooooos 🎉💕
+            </div>
+            
+            <div class="media-gallery">
+                <!-- Photo Section -->
+                <div class="photo-section" id="photoSection">
+                    <div class="media-item">
+                        <p class="photo-caption">taleghani behtarin bod💕</p>
+                        <img src="media/photo1.jpg" alt="">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">inja ke alan hastim🌸</p>
+                        <img src="media/photo2.jpg" alt="Our Memory 2">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">Barat hmin samta khone mikharam</p>
+                        <img src="media/photo3.jpg" alt="Our Memory 3">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">mallll maneee</p>
+                        <img src="media/photo4.jpg" alt="Our Memory 4">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">Jamshidieh ali bod faghat yadame kheyli kam bod aslan dost nadashtam bram</p>
+                        <img src="media/photo5.jpg" alt="Our Memory 5">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">zibaaa</p>
+                        <img src="media/photo6.jpg" alt="Our Memory 6">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">az behtarin aks ha va date hamon,albate hame date hamon behtarinan</p>
+                        <img src="media/photo7.jpg" alt="Our Memory 1">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">Az behtarin aks hamon baz to Enghelab bad az game net va bakht sangin</p>
+                        <img src="media/photo8.jpg" alt="Our Memory 2">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">park saii kheyli khalvat bod benazaram dobare berim</p>
+                        <img src="media/photo9.jpg" alt="Our Memory 3">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">Dokhtar nazam</p>
+                        <img src="media/photo10.jpg" alt="Our Memory 4">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">Ghabl az bos bosi</p>
+                        <img src="media/photo11.jpg" alt="Our Memory 5">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">Ghalbbbbbb💖</p>
+                        <img src="media/photo12.jpg" alt="Our Memory 6">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">Bad az bos bosi faravan</p>
+                        <img src="media/photo13.jpg" alt="Our Memory 1">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">chick chick</p>
+                        <img src="media/photo14.jpg" alt="Our Memory 2">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">amighan dar hal fekr</p>
+                        <img src="media/photo15.jpg" alt="Our Memory 3">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">Like</p>
+                        <img src="media/photo16.jpg" alt="Our Memory 4">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">There is something different about photos that we are what we really are manzor aks haiie ke tosh rahatim</p>
+                        <img src="media/photo17.jpg" alt="Our Memory 5">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">daliiii</p>
+                        <img src="media/photo18.jpg" alt="Our Memory 6">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">baghali mannnnn</p>
+                        <img src="media/photo19.jpg" alt="Our Memory 6">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">vay khoda neghah kardaneshooooo</p>
+                        <img src="media/photo20.jpg" alt="Our Memory 6">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">Shabih on gifast on gorbe ha enghadr ferestadim khodeshon shodim</p>
+                        <img src="media/photo21.jpg" alt="Our Memory 6">
+                    </div>
+                    <div class="media-item">
+                        <p class="photo-caption">boooos boosi tarkib rang fogholadeh mesl ma ke shokolat sefid va siyah im</p>
+                        <img src="media/photo22.jpg" alt="Our Memory 6">
+                    </div>
+                </div>
+
+                <!-- Video Section -->
+                <div class="video-section">
+                    <!-- Left side videos -->
+                    <div class="video-sides">
+                        <div class="media-item">
+                            <video src="media/video1.mp4" controls loop></video>
+                        </div>
+                        <div class="media-item">
+                            <video src="media/video2.mp4" controls loop></video>
+                        </div>
+                    </div>
+
+                    <!-- Center featured video -->
+                    <div class="video-center">
+                        <div class="media-item">
+                            <video src="media/video3.mp4" controls autoplay loop></video>
+                        </div>
+                    </div>
+
+                    <!-- Right side videos -->
+                    <div class="video-sides">
+                        <div class="media-item">
+                            <video src="media/video4.mp4" controls loop></video>
+                        </div>
+                        <div class="media-item">
+                            <video src="media/video5.mp4" controls loop></video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Romantic Popup -->
+    <div class="romantic-popup" id="romanticPopup">
+        <div class="popup-message">
+            <h2>kheyli doset daram eshgh ghashangam<br>bos faravn, ishala hamishe hamishe ba ham bemonim ghashangham<br><br>dost dar shoma "dost pesar" 💕</h2>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionScreen = document.getElementById('questionScreen');
+        const celebrationScreen = document.getElementById('celebrationScreen');
+        const romanticPopup = document.getElementById('romanticPopup');
+        const nuhUhSound = document.getElementById('nuhUhSound');
+        const hooraySound = document.getElementById('hooraySound');
+        const romanticTrack = document.getElementById('romanticTrack');
+        const floatingHeartsBg = document.getElementById('floatingHeartsBg');
+        const ribbonBanner = document.getElementById('ribbonBanner');
+
+        let yesSize = 1;
+        let noClickCount = 0;
+
+        // Create floating hearts in background on first page
+        function createBackgroundHearts() {
+            const heartColors = ['💕', '💖', '💗', '💝', '💓', '💞'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'bg-heart';
+                heart.textContent = heartColors[Math.floor(Math.random() * heartColors.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 1.5 + 1.5) + 'em';
+                heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                floatingHeartsBg.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 10000);
+            }, 1500);
+        }
+
+        // Start background hearts
+        createBackgroundHearts();
+
+        // Handle YES button click
+        yesBtn.addEventListener('click', () => {
+            // Play hooray sound
+            hooraySound.play().catch(e => console.log('Audio play failed:', e));
+
+            setTimeout(() => {
+             romanticTrack.volume = 0.5;
+             romanticTrack.play().catch(e => console.log('Audio play failed:', e));
+            }, 3000); // 3 second delay after hooray
+
+            // Stop romantic track if playing
+            romanticTrack.pause();
+            romanticTrack.currentTime = 0;
+
+            // Stop background hearts
+            floatingHeartsBg.style.display = 'none';
+
+            // Hide ribbon banner
+            ribbonBanner.style.display = 'none';
+
+            // Smooth fade out of question screen
+            questionScreen.classList.add('fade-out');
+            
+            setTimeout(() => {
+                questionScreen.classList.add('hidden');
+                celebrationScreen.classList.add('active');
+                
+                // Start party mode
+                document.body.classList.add('party-mode');
+                
+                // Fade in celebration screen
+                setTimeout(() => {
+                    celebrationScreen.classList.add('fade-in');
+                }, 50);
+                
+                // Create confetti
+                createConfetti();
+                
+                // Show romantic popup after scrolling through media
+                setTimeout(() => {
+                    showRomanticPopup();
+                }, 8000); // Show after 8 seconds
+                
+            }, 1000);
+        });
+
+        // Handle NO button click - make YES bigger
+        noBtn.addEventListener('click', () => {
+            // Play nuh-uh sound
+            nuhUhSound.play().catch(e => console.log('Audio play failed:', e));
+
+            noClickCount++;
+            yesSize += 0.3;
+            
+            yesBtn.style.transform = `scale(${yesSize})`;
+            yesBtn.style.transition = 'all 0.3s ease';
+            
+            // After 5th NO click, start romantic music
+            
+            
+            // After several clicks, make Yes button take over the screen
+            if (noClickCount >= 8) {
+                yesBtn.style.position = 'fixed';
+                yesBtn.style.top = '50%';
+                yesBtn.style.left = '50%';
+                yesBtn.style.transform = `translate(-50%, -50%) scale(${yesSize})`;
+                yesBtn.style.zIndex = '1000';
+            }
+            
+            // Move no button to random position
+            if (noClickCount > 2) {
+                const x = Math.random() * (window.innerWidth - 200);
+                const y = Math.random() * (window.innerHeight - 100);
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = x + 'px';
+                noBtn.style.top = y + 'px';
+                noBtn.style.transition = 'all 0.3s ease';
+            }
+        });
+
+        // Show romantic popup with floating hearts
+        function showRomanticPopup() {
+            romanticPopup.classList.add('active');
+            createFloatingHearts();
+        }
+
+        // Create floating hearts in various colors
+        function createFloatingHearts() {
+            const colors = ['💛', '💗', '💜', '💙', '❤️', '💙']; // yellow, pink, purple, blue, red, dark blue
+            const heartCount = 50;
+
+            for (let i = 0; i < heartCount; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.textContent = colors[Math.floor(Math.random() * colors.length)];
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = (Math.random() * 30 + 30) + 'px';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 7000);
+                }, i * 100);
+            }
+
+            // Keep creating hearts
+            setTimeout(createFloatingHearts, 6000);
+        }
+
+        // Confetti creation
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#ffd93d', '#6bcf7f', '#4facfe', '#a64dff', '#ff8fab'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 30);
+            }
+        }
+
+        // Optional: Click anywhere on popup to close it
+        romanticPopup.addEventListener('click', () => {
+            romanticPopup.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
